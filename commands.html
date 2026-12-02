@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vCommands - Vexis Discord Bot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1e40af;
+            --primary-light: #60a5fa;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --text: #f8fafc;
+            --text-light: #cbd5e1;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --glow: 0 0 15px rgba(59, 130, 246, 0.5);
+            --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+            --transition-smooth: all 0.45s cubic-bezier(0.2, 0.9, 0.4, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), var(--glow);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo i {
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .nav-logo:hover i {
+            transform: rotate(-8deg) scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 1rem;
+            right: 1rem;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background: var(--text);
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        /* Commands Page Specific Styles */
+        .commands-hero {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        .commands-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 70% 30%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+        }
+
+        .search-container {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            background: var(--dark-light);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2), 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .category-tab {
+            padding: 10px 20px;
+            background: var(--dark-light);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-weight: 500;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-tab.active {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 0 1px var(--primary), 0 6px 18px rgba(59, 130, 246, 0.2);
+        }
+
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .command-card {
+            padding: 1.5rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .command-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .command-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .command-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .command-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .command-usage {
+            background: var(--dark);
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            color: var(--primary-light);
+            font-size: 0.9rem;
+            border-left: 3px solid var(--primary);
+            overflow-x: auto;
+            transition: var(--transition);
+        }
+
+        .command-usage:hover {
+            background: #0b1120;
+            border-left-width: 5px;
+        }
+
+        .command-category {
+            display: none;
+            animation: categoryFadeIn 0.45s ease forwards;
+        }
+
+        .command-category.active {
+            display: block;
+        }
+
+        @keyframes categoryFadeIn {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+            grid-column: 1 / -1;
+            animation: categoryFadeIn 0.4s ease;
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0f1c;
+            border-top: 1px solid #334155;
+            padding: 60px 0 20px;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            max-width: 300px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .footer-heading {
+            color: var(--text);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: rgba(15, 23, 42, 0.98);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+                gap: 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 1rem;
+                width: 100%;
+                border-radius: 0;
+            }
+
+            .nav-link.active::after {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .commands-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-robot"></i>
+                Vexis
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="commands.html" class="nav-link active">Commands</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="docs.html" class="nav-link">Docs</a>
+                <a href="#" class="btn btn-primary">Invite Bot</a>
+            </div>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Commands Hero Section -->
+    <section class="commands-hero">
+        <div class="container">
+            <h1 class="section-title">Vexis Commands</h1>
+            <p class="section-subtitle">Explore all available commands to maximize your server management capabilities</p>
+            
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-box" placeholder="Search commands..." id="searchInput">
+            </div>
+            
+            <div class="category-tabs">
+                <div class="category-tab active" data-category="all">All Commands</div>
+                <div class="category-tab" data-category="moderation">Moderation</div>
+                <div class="category-tab" data-category="leveling">Leveling & Economy</div>
+                <div class="category-tab" data-category="information">Information</div>
+                <div class="category-tab" data-category="roles">Role Management</div>
+                <div class="category-tab" data-category="giveaways">Giveaways & Fun</div>
+                <div class="category-tab" data-category="configuration">Configuration</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Commands Section -->
+    <section class="commands">
+        <div class="container">
+            <!-- Moderation Commands -->
+            <div class="command-category active" id="moderation">
+                <h2 class="section-title" style="font-size: 2rem; text-align: left; margin-bottom: 2rem;">Moderation Commands</h2>
+                <div class="commands-grid">
+                    <!-- Ban Command -->
+                    <div class="command-card card fade-in" data-command="ban">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-ban"></i>
+                            </div>
+                            <div class="command-name">/ban</div>
+                        </div>
+                        <div class="command-description">
+                            Permanently ban a user from the server with an optional reason.
+                        </div>
+                        <div class="command-usage">
+                            /ban user:@username reason:"Violation of rules"
+                        </div>
+                    </div>
+
+                    <!-- Kick Command -->
+                    <div class="command-card card fade-in" data-command="kick">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-user-slash"></i>
+                            </div>
+                            <div class="command-name">/kick</div>
+                        </div>
+                        <div class="command-description">
+                            Remove a user from the server without a permanent ban.
+                        </div>
+                        <div class="command-usage">
+                            /kick user:@username reason:"Inappropriate behavior"
+                        </div>
+                    </div>
+
+                    <!-- Mute Command -->
+                    <div class="command-card card fade-in" data-command="mute">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-volume-mute"></i>
+                            </div>
+                            <div class="command-name">/mute</div>
+                        </div>
+                        <div class="command-description">
+                            Temporarily mute a user in text and voice channels.
+                        </div>
+                        <div class="command-usage">
+                            /mute user:@username duration:1h reason:"Spamming"
+                        </div>
+                    </div>
+
+                    <!-- Clear Command -->
+                    <div class="command-card card fade-in" data-command="clear">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-broom"></i>
+                            </div>
+                            <div class="command-name">/clear</div>
+                        </div>
+                        <div class="command-description">
+                            Delete a specified number of messages from a channel.
+                        </div>
+                        <div class="command-usage">
+                            /clear amount:50
+                        </div>
+                    </div>
+
+                    <!-- Warn Command -->
+                    <div class="command-card card fade-in" data-command="warn">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="command-name">/warn</div>
+                        </div>
+                        <div class="command-description">
+                            Issue a warning to a user and track their infractions.
+                        </div>
+                        <div class="command-usage">
+                            /warn user:@username reason:"Minor rule violation"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leveling & Economy Commands -->
+            <div class="command-category" id="leveling">
+                <h2 class="section-title" style="font-size: 2rem; text-align: left; margin-bottom: 2rem;">Leveling & Economy Commands</h2>
+                <div class="commands-grid">
+                    <!-- Level Command -->
+                    <div class="command-card card fade-in" data-command="level">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="command-name">/level</div>
+                        </div>
+                        <div class="command-description">
+                            Check your current level, XP, and rank in the server.
+                        </div>
+                        <div class="command-usage">
+                            /level user:@username
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard Command -->
+                    <div class="command-card card fade-in" data-command="leaderboard">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="command-name">/leaderboard</div>
+                        </div>
+                        <div class="command-description">
+                            Display the server's level leaderboard.
+                        </div>
+                        <div class="command-usage">
+                            /leaderboard type:global
+                        </div>
+                    </div>
+
+                    <!-- Balance Command -->
+                    <div class="command-card card fade-in" data-command="balance">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="command-name">/balance</div>
+                        </div>
+                        <div class="command-description">
+                            Check your current server currency balance.
+                        </div>
+                        <div class="command-usage">
+                            /balance user:@username
+                        </div>
+                    </div>
+
+                    <!-- Daily Command -->
+                    <div class="command-card card fade-in" data-command="daily">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div class="command-name">/daily</div>
+                        </div>
+                        <div class="command-description">
+                            Claim your daily currency reward.
+                        </div>
+                        <div class="command-usage">
+                            /daily
+                        </div>
+                    </div>
+
+                    <!-- Work Command -->
+                    <div class="command-card card fade-in" data-command="work">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="command-name">/work</div>
+                        </div>
+                        <div class="command-description">
+                            Work to earn server currency with a cooldown.
+                        </div>
+                        <div class="command-usage">
+                            /work
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Information Commands -->
+            <div class="command-category" id="information">
+                <h2 class="section-title" style="font-size: 2rem; text-align: left; margin-bottom: 2rem;">Information Commands</h2>
+                <div class="commands-grid">
+                    <!-- Userinfo Command -->
+                    <div class="command-card card fade-in" data-command="userinfo">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="command-name">/userinfo</div>
+                        </div>
+                        <div class="command-description">
+                            Get detailed information about a user.
+                        </div>
+                        <div class="command-usage">
+                            /userinfo user:@username
+                        </div>
+                    </div>
+
+                    <!-- Serverinfo Command -->
+                    <div class="command-card card fade-in" data-command="serverinfo">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="command-name">/serverinfo</div>
+                        </div>
+                        <div class="command-description">
+                            Display information about the current server.
+                        </div>
+                        <div class="command-usage">
+                            /serverinfo
+                        </div>
+                    </div>
+
+                    <!-- Botinfo Command -->
+                    <div class="command-card card fade-in" data-command="botinfo">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="command-name">/botinfo</div>
+                        </div>
+                        <div class="command-description">
+                            Get information about Vexis bot and its statistics.
+                        </div>
+                        <div class="command-usage">
+                            /botinfo
+                        </div>
+                    </div>
+
+                    <!-- Roleinfo Command -->
+                    <div class="command-card card fade-in" data-command="roleinfo">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-user-tag"></i>
+                            </div>
+                            <div class="command-name">/roleinfo</div>
+                        </div>
+                        <div class="command-description">
+                            Display information about a specific role.
+                        </div>
+                        <div class="command-usage">
+                            /roleinfo role:@rolename
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Role Management Commands -->
+            <div class="command-category" id="roles">
+                <h2 class="section-title" style="font-size: 2rem; text-align: left; margin-bottom: 2rem;">Role Management Commands</h2>
+                <div class="commands-grid">
+                    <!-- Addrole Command -->
+                    <div class="command-card card fade-in" data-command="addrole">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="command-name">/addrole</div>
+                        </div>
+                        <div class="command-description">
+                            Add a role to a user.
+                        </div>
+                        <div class="command-usage">
+                            /addrole user:@username role:@rolename
+                        </div>
+                    </div>
+
+                    <!-- Removerole Command -->
+                    <div class="command-card card fade-in" data-command="removerole">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-user-minus"></i>
+                            </div>
+                            <div class="command-name">/removerole</div>
+                        </div>
+                        <div class="command-description">
+                            Remove a role from a user.
+                        </div>
+                        <div class="command-usage">
+                            /removerole user:@username role:@rolename
+                        </div>
+                    </div>
+
+                    <!-- Createrole Command -->
+                    <div class="command-card card fade-in" data-command="createrole">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <div class="command-name">/createrole</div>
+                        </div>
+                        <div class="command-description">
+                            Create a new role with specified permissions.
+                        </div>
+                        <div class="command-usage">
+                            /createrole name:Moderator color:blue
+                        </div>
+                    </div>
+
+                    <!-- Autorole Command -->
+                    <div class="command-card card fade-in" data-command="autorole">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-user-clock"></i>
+                            </div>
+                            <div class="command-name">/autorole</div>
+                        </div>
+                        <div class="command-description">
+                            Configure automatic role assignment for new members.
+                        </div>
+                        <div class="command-usage">
+                            /autorole set role:@rolename
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Giveaways & Fun Commands -->
+            <div class="command-category" id="giveaways">
+                <h2 class="section-title" style="font-size: 2rem; text-align: left; margin-bottom: 2rem;">Giveaways & Fun Commands</h2>
+                <div class="commands-grid">
+                    <!-- Giveaway Command -->
+                    <div class="command-card card fade-in" data-command="giveaway">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <div class="command-name">/giveaway</div>
+                        </div>
+                        <div class="command-description">
+                            Start a new giveaway with specified parameters.
+                        </div>
+                        <div class="command-usage">
+                            /giveaway create duration:1d prize:Discord Nitro
+                        </div>
+                    </div>
+
+                    <!-- Reroll Command -->
+                    <div class="command-card card fade-in" data-command="reroll">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-redo"></i>
+                            </div>
+                            <div class="command-name">/reroll</div>
+                        </div>
+                        <div class="command-description">
+                            Reroll a giveaway to select new winners.
+                        </div>
+                        <div class="command-usage">
+                            /reroll giveaway_id:12345
+                        </div>
+                    </div>
+
+                    <!-- 8ball Command -->
+                    <div class="command-card card fade-in" data-command="8ball">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="command-name">/8ball</div>
+                        </div>
+                        <div class="command-description">
+                            Ask the magic 8-ball a question for a random response.
+                        </div>
+                        <div class="command-usage">
+                            /8ball question:"Will I win the giveaway?"
+                        </div>
+                    </div>
+
+                    <!-- Meme Command -->
+                    <div class="command-card card fade-in" data-command="meme">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-laugh"></i>
+                            </div>
+                            <div class="command-name">/meme</div>
+                        </div>
+                        <div class="command-description">
+                            Get a random meme from popular subreddits.
+                        </div>
+                        <div class="command-usage">
+                            /meme
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configuration Commands -->
+            <div class="command-category" id="configuration">
+                <h2 class="section-title" style="font-size: 2rem; text-align: left; margin-bottom: 2rem;">Configuration Commands</h2>
+                <div class="commands-grid">
+                    <!-- Prefix Command -->
+                    <div class="command-card card fade-in" data-command="prefix">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <div class="command-name">/prefix</div>
+                        </div>
+                        <div class="command-description">
+                            Set a custom command prefix for the server.
+                        </div>
+                        <div class="command-usage">
+                            /prefix set new_prefix:!
+                        </div>
+                    </div>
+
+                    <!-- Logging Command -->
+                    <div class="command-card card fade-in" data-command="logging">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="command-name">/logging</div>
+                        </div>
+                        <div class="command-description">
+                            Configure logging channels for server events.
+                        </div>
+                        <div class="command-usage">
+                            /logging set channel:#mod-logs
+                        </div>
+                    </div>
+
+                    <!-- Welcome Command -->
+                    <div class="command-card card fade-in" data-command="welcome">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-door-open"></i>
+                            </div>
+                            <div class="command-name">/welcome</div>
+                        </div>
+                        <div class="command-description">
+                            Set up welcome messages for new members.
+                        </div>
+                        <div class="command-usage">
+                            /welcome set channel:#welcome message:"Welcome {user}!"
+                        </div>
+                    </div>
+
+                    <!-- Modrole Command -->
+                    <div class="command-card card fade-in" data-command="modrole">
+                        <div class="command-header">
+                            <div class="command-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="command-name">/modrole</div>
+                        </div>
+                        <div class="command-description">
+                            Set which roles can use moderation commands.
+                        </div>
+                        <div class="command-usage">
+                            /modrole set role:@moderator
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results card" id="noResults" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No commands found</h3>
+                <p>Try adjusting your search or filter to find what you're looking for.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-robot"></i>
+                        Vexis
+                    </div>
+                    <p class="footer-description">
+                        Advanced Discord moderation and management bot with powerful features for communities of all sizes.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="commands.html">Commands</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="docs.html">Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-heading">Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Support Server</a></li>
+                        <li><a href="#">Status Page</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-heading">Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Vexis. All rights reserved.</p>
+                <p>Not affiliated with Discord Inc.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        navToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                navToggle.classList.remove('active');
+            });
+        });
+
+        // --- Category tabs and command filtering ---
+        const categoryTabs = document.querySelectorAll('.category-tab');
+        const commandCategories = document.querySelectorAll('.command-category');
+        const noResults = document.getElementById('noResults');
+        const searchInput = document.getElementById('searchInput');
+
+        // Helper: get current active tab's data-category
+        function getActiveCategory() {
+            const activeTab = document.querySelector('.category-tab.active');
+            return activeTab ? activeTab.getAttribute('data-category') : 'all';
+        }
+
+        // Core filter function (search + category)
+        function filterCommands() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const activeCategory = getActiveCategory();
+            let anyVisible = false;
+
+            // First, hide all categories
+            commandCategories.forEach(cat => {
+                cat.classList.remove('active');
+                cat.style.display = 'none';
+            });
+
+            // Determine which categories to consider based on activeCategory
+            let categoriesToCheck = [];
+            if (activeCategory === 'all') {
+                categoriesToCheck = Array.from(commandCategories);
+            } else {
+                const target = document.getElementById(activeCategory);
+                if (target) categoriesToCheck = [target];
+            }
+
+            // Process each category
+            categoriesToCheck.forEach(cat => {
+                const cards = cat.querySelectorAll('.command-card');
+                let categoryHasVisibleCard = false;
+
+                cards.forEach(card => {
+                    const commandName = (card.getAttribute('data-command') || '').toLowerCase();
+                    const description = card.querySelector('.command-description')?.textContent.toLowerCase() || '';
+                    const matchesSearch = searchTerm === '' || commandName.includes(searchTerm) || description.includes(searchTerm);
+                    
+                    if (matchesSearch) {
+                        card.style.display = 'flex';
+                        categoryHasVisibleCard = true;
+                        anyVisible = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Show the category only if it has at least one visible card
+                if (categoryHasVisibleCard) {
+                    cat.style.display = 'block';
+                    cat.classList.add('active');
+                } else {
+                    cat.style.display = 'none';
+                    cat.classList.remove('active');
+                }
+            });
+
+            // Show no-results if nothing is visible and there's a search term
+            if (!anyVisible && searchTerm !== '') {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+
+            // If no search term and no categories to check (shouldn't happen), show all
+            if (!anyVisible && searchTerm === '' && activeCategory === 'all') {
+                // fallback: show all categories and all cards
+                commandCategories.forEach(cat => {
+                    cat.style.display = 'block';
+                    cat.classList.add('active');
+                    cat.querySelectorAll('.command-card').forEach(c => c.style.display = 'flex');
+                });
+                noResults.style.display = 'none';
+            }
+        }
+
+        // Tab click handler
+        categoryTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Update active tab class
+                categoryTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                // Run filter
+                filterCommands();
+            });
+        });
+
+        // Search input handler
+        searchInput.addEventListener('input', filterCommands);
+
+        // Initialize on page load: ensure all categories are displayed correctly
+        // (All Commands tab active by default, show everything)
+        window.addEventListener('DOMContentLoaded', () => {
+            // Ensure all command cards are visible initially
+            document.querySelectorAll('.command-card').forEach(card => {
+                card.style.display = 'flex';
+            });
+            // Show all categories
+            commandCategories.forEach(cat => {
+                cat.style.display = 'block';
+                cat.classList.add('active');
+            });
+            noResults.style.display = 'none';
+        });
+
+        // Fade-in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = function() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        // Check on load and scroll
+        window.addEventListener('load', fadeInOnScroll);
+        window.addEventListener('scroll', fadeInOnScroll);
+    </script>
+</body>
+</html>

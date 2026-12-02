@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Vexis Discord Bot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1e40af;
+            --primary-light: #60a5fa;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --text: #f8fafc;
+            --text-light: #cbd5e1;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --glow: 0 0 15px rgba(59, 130, 246, 0.5);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), var(--glow);
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 1rem;
+            right: 1rem;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background: var(--text);
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        /* Docs Hero Section */
+        .docs-hero {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        .docs-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 70% 30%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+        }
+
+        /* Docs Layout */
+        .docs-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .docs-sidebar {
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            background: var(--dark-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .docs-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .docs-nav-category {
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .docs-nav-category:first-child {
+            margin-top: 0;
+        }
+
+        .docs-nav-link {
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            color: var(--text-light);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .docs-nav-link:hover, .docs-nav-link.active {
+            color: var(--primary);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .docs-nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .docs-content {
+            padding: 2rem;
+            background: var(--dark-light);
+            border-radius: 12px;
+        }
+
+        .docs-section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 100px;
+        }
+
+        .docs-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .docs-section h3 {
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--text);
+        }
+
+        .docs-section p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .docs-section ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .docs-section li {
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .docs-section li:before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: -1rem;
+        }
+
+        .code-block {
+            background: var(--dark);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            color: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            overflow-x: auto;
+        }
+
+        .command-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .command-item {
+            padding: 1.5rem;
+        }
+
+        .command-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .command-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .command-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .command-description {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .command-usage {
+            background: var(--dark);
+            padding: 10px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            color: var(--primary-light);
+            font-size: 0.9rem;
+            border-left: 3px solid var(--primary);
+        }
+
+        /* FAQ Section */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .faq-item {
+            padding: 1.5rem;
+        }
+
+        .faq-question {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-question i {
+            font-size: 1.2rem;
+        }
+
+        .faq-answer {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Premium Features */
+        .premium-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .premium-feature {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .premium-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .premium-feature h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .premium-feature p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Support Options */
+        .support-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .support-option {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .support-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .support-option h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .support-option p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0f1c;
+            border-top: 1px solid #334155;
+            padding: 60px 0 20px;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            max-width: 300px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer-heading {
+            color: var(--text);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .docs-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .docs-sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: rgba(15, 23, 42, 0.98);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+                gap: 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 1rem;
+                width: 100%;
+                border-radius: 0;
+            }
+
+            .nav-link.active::after {
+                display: none;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+            
+            .command-grid, .faq-grid, .premium-features, .support-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-robot"></i>
+                Vexis
+            </a>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="commands.html" class="nav-link">Commands</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="docs.html" class="nav-link active">Docs</a>
+                <a href="#" class="btn btn-primary">Invite Bot</a>
+            </div>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Docs Hero Section -->
+    <section class="docs-hero">
+        <div class="container">
+            <h1 class="section-title">Vexis Documentation</h1>
+            <p class="section-subtitle">Complete guide to setting up and using Vexis bot features</p>
+        </div>
+    </section>
+
+    <!-- Documentation Content -->
+    <section class="docs">
+        <div class="container">
+            <div class="docs-container">
+                <!-- Sidebar Navigation -->
+                <div class="docs-sidebar">
+                    <div class="docs-nav">
+                        <div class="docs-nav-category">Getting Started</div>
+                        <a href="#setup" class="docs-nav-link active">
+                            <i class="fas fa-rocket"></i>
+                            Setup & Installation
+                        </a>
+                        <a href="#permissions" class="docs-nav-link">
+                            <i class="fas fa-user-shield"></i>
+                            Permissions
+                        </a>
+                        
+                        <div class="docs-nav-category">Commands</div>
+                        <a href="#moderation" class="docs-nav-link">
+                            <i class="fas fa-shield-alt"></i>
+                            Moderation
+                        </a>
+                        <a href="#utility" class="docs-nav-link">
+                            <i class="fas fa-tools"></i>
+                            Utility
+                        </a>
+                        <a href="#fun" class="docs-nav-link">
+                            <i class="fas fa-gamepad"></i>
+                            Fun & Games
+                        </a>
+                        
+                        <div class="docs-nav-category">Features</div>
+                        <a href="#premium" class="docs-nav-link">
+                            <i class="fas fa-crown"></i>
+                            Premium Features
+                        </a>
+                        <a href="#faq" class="docs-nav-link">
+                            <i class="fas fa-question-circle"></i>
+                            FAQ
+                        </a>
+                        <a href="#support" class="docs-nav-link">
+                            <i class="fas fa-headset"></i>
+                            Support
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="docs-content">
+                    <!-- Setup Section -->
+                    <div class="docs-section fade-in" id="setup">
+                        <h2><i class="fas fa-rocket"></i> Setup & Installation</h2>
+                        <p>Getting started with Vexis is quick and easy. Follow these steps to add the bot to your server:</p>
+                        
+                        <h3>Step 1: Invite Vexis</h3>
+                        <p>Click the "Invite Bot" button on our website to add Vexis to your Discord server. You'll need the "Manage Server" permission to do this.</p>
+                        
+                        <h3>Step 2: Configure Permissions</h3>
+                        <p>During the invite process, Vexis will request necessary permissions. We recommend granting all requested permissions for full functionality.</p>
+                        
+                        <h3>Step 3: Basic Configuration</h3>
+                        <p>Use the setup command to configure basic settings:</p>
+                        <div class="code-block">/setup</div>
+                        
+                        <h3>Step 4: Customize Settings</h3>
+                        <p>Configure moderation, logging, and other features using the dashboard or commands:</p>
+                        <div class="code-block">/config view</div>
+                    </div>
+
+                    <!-- Permissions Section -->
+                    <div class="docs-section fade-in" id="permissions">
+                        <h2><i class="fas fa-user-shield"></i> Permissions</h2>
+                        <p>Vexis requires specific permissions to function properly. Here's what each permission is used for:</p>
+                        
+                        <h3>Essential Permissions</h3>
+                        <ul>
+                            <li><strong>View Channels</strong> - See channels and their content</li>
+                            <li><strong>Send Messages</strong> - Respond to commands and send notifications</li>
+                            <li><strong>Manage Messages</strong> - Delete messages for moderation commands</li>
+                            <li><strong>Embed Links</strong> - Create rich embeds for command responses</li>
+                            <li><strong>Attach Files</strong> - Upload files when needed</li>
+                            <li><strong>Read Message History</strong> - Access previous messages for context</li>
+                        </ul>
+                        
+                        <h3>Moderation Permissions</h3>
+                        <ul>
+                            <li><strong>Kick Members</strong> - Remove members from the server</li>
+                            <li><strong>Ban Members</strong> - Ban members from the server</li>
+                            <li><strong>Manage Roles</strong> - Assign and remove roles from members</li>
+                            <li><strong>Manage Channels</strong> - Create and manage channels for tickets</li>
+                        </ul>
+                    </div>
+
+                    <!-- Commands Section -->
+                    <div class="docs-section fade-in" id="moderation">
+                        <h2><i class="fas fa-shield-alt"></i> Moderation Commands</h2>
+                        <p>Keep your server safe and organized with Vexis's powerful moderation tools.</p>
+                        
+                        <div class="command-grid">
+                            <div class="command-item card">
+                                <div class="command-header">
+                                    <div class="command-icon">
+                                        <i class="fas fa-hammer"></i>
+                                    </div>
+                                    <div class="command-name">/ban</div>
+                                </div>
+                                <div class="command-description">
+                                    Permanently ban a user from the server.
+                                </div>
+                                <div class="command-usage">
+                                    /ban user:@username reason:"Violation of rules"
+                                </div>
+                            </div>
+                            
+                            <div class="command-item card">
+                                <div class="command-header">
+                                    <div class="command-icon">
+                                        <i class="fas fa-user-slash"></i>
+                                    </div>
+                                    <div class="command-name">/kick</div>
+                                </div>
+                                <div class="command-description">
+                                    Remove a user from the server.
+                                </div>
+                                <div class="command-usage">
+                                    /kick user:@username reason:"Inappropriate behavior"
+                                </div>
+                            </div>
+                            
+                            <div class="command-item card">
+                                <div class="command-header">
+                                    <div class="command-icon">
+                                        <i class="fas fa-volume-mute"></i>
+                                    </div>
+                                    <div class="command-name">/mute</div>
+                                </div>
+                                <div class="command-description">
+                                    Temporarily mute a user in text and voice channels.
+                                </div>
+                                <div class="command-usage">
+                                    /mute user:@username duration:1h reason:"Spamming"
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Utility Commands -->
+                    <div class="docs-section fade-in" id="utility">
+                        <h2><i class="fas fa-tools"></i> Utility Commands</h2>
+                        <p>Essential tools for server management and member engagement.</p>
+                        
+                        <div class="command-grid">
+                            <div class="command-item card">
+                                <div class="command-header">
+                                    <div class="command-icon">
+                                        <i class="fas fa-info-circle"></i>
+                                    </div>
+                                    <div class="command-name">/serverinfo</div>
+                                </div>
+                                <div class="command-description">
+                                    Display detailed information about the server.
+                                </div>
+                                <div class="command-usage">
+                                    /serverinfo
+                                </div>
+                            </div>
+                            
+                            <div class="command-item card">
+                                <div class="command-header">
+                                    <div class="command-icon">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="command-name">/userinfo</div>
+                                </div>
+                                <div class="command-description">
+                                    Get information about a user.
+                                </div>
+                                <div class="command-usage">
+                                    /userinfo user:@username
+                                </div>
+                            </div>
+                            
+                            <div class="command-item card">
+                                <div class="command-header">
+                                    <div class="command-icon">
+                                        <i class="fas fa-ticket-alt"></i>
+                                    </div>
+                                    <div class="command-name">/ticket</div>
+                                </div>
+                                <div class="command-description">
+                                    Create a support ticket channel.
+                                </div>
+                                <div class="command-usage">
+                                    /ticket create reason:"Need help with..."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Premium Features -->
+                    <div class="docs-section fade-in" id="premium">
+                        <h2><i class="fas fa-crown"></i> Premium Features</h2>
+                        <p>Upgrade to Vexis Premium to unlock powerful advanced features for your server.</p>
+                        
+                        <div class="premium-features">
+                            <div class="premium-feature card">
+                                <div class="premium-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h4>AI Moderation</h4>
+                                <p>Advanced AI-powered detection for spam, scams, and inappropriate content.</p>
+                            </div>
+                            
+                            <div class="premium-feature card">
+                                <div class="premium-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <h4>Advanced Analytics</h4>
+                                <p>Detailed server analytics with custom reports and growth tracking.</p>
+                            </div>
+                            
+                            <div class="premium-feature card">
+                                <div class="premium-icon">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <h4>Custom Dashboard</h4>
+                                <p>Web-based dashboard for configuring all bot settings visually.</p>
+                            </div>
+                            
+                            <div class="premium-feature card">
+                                <div class="premium-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <h4>Priority Processing</h4>
+                                <p>Faster command execution and priority support for your server.</p>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 2rem;">
+                            <a href="pricing.html" class="btn btn-primary">
+                                <i class="fas fa-crown"></i>
+                                View Premium Plans
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Section -->
+                    <div class="docs-section fade-in" id="faq">
+                        <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+                        <p>Find answers to common questions about Vexis.</p>
+                        
+                        <div class="faq-grid">
+                            <div class="faq-item card">
+                                <div class="faq-question">
+                                    <i class="fas fa-question"></i>
+                                    How do I reset the bot's settings?
+                                </div>
+                                <div class="faq-answer">
+                                    Use the command <code>/config reset</code> to reset all settings to default. This action requires administrator permissions.
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item card">
+                                <div class="faq-question">
+                                    <i class="fas fa-question"></i>
+                                    Can I use Vexis on multiple servers?
+                                </div>
+                                <div class="faq-answer">
+                                    Yes! Vexis can be used on unlimited servers. Each server has its own independent configuration.
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item card">
+                                <div class="faq-question">
+                                    <i class="fas fa-question"></i>
+                                    How do I report a bug or suggest a feature?
+                                </div>
+                                <div class="faq-answer">
+                                    Join our support server and use the appropriate channels for bug reports and feature suggestions.
+                                </div>
+                            </div>
+                            
+                            <div class="faq-item card">
+                                <div class="faq-question">
+                                    <i class="fas fa-question"></i>
+                                    Is my server data stored securely?
+                                </div>
+                                <div class="faq-answer">
+                                    Yes, we take data security seriously. All server data is encrypted and we never share it with third parties.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Support Section -->
+                    <div class="docs-section fade-in" id="support">
+                        <h2><i class="fas fa-headset"></i> Support</h2>
+                        <p>Need help? We're here to assist you with any issues or questions.</p>
+                        
+                        <div class="support-options">
+                            <div class="support-option card">
+                                <div class="support-icon">
+                                    <i class="fab fa-discord"></i>
+                                </div>
+                                <h4>Discord Server</h4>
+                                <p>Join our community for real-time support and discussions with other Vexis users.</p>
+                                <a href="#" class="btn btn-primary">Join Server</a>
+                            </div>
+                            
+                            <div class="support-option card">
+                                <div class="support-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <h4>Email Support</h4>
+                                <p>Contact our support team directly for personalized assistance with any issues.</p>
+                                <a href="mailto:support@vexis.com" class="btn btn-secondary">Email Us</a>
+                            </div>
+                            
+                            <div class="support-option card">
+                                <div class="support-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <h4>Knowledge Base</h4>
+                                <p>Browse our extensive documentation and tutorials for self-help solutions.</p>
+                                <a href="#" class="btn btn-secondary">Browse Docs</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-robot"></i>
+                        Vexis
+                    </div>
+                    <p class="footer-description">
+                        Advanced Discord moderation and management bot with powerful features for communities of all sizes.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-discord"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="commands.html">Commands</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="docs.html">Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-heading">Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Support Server</a></li>
+                        <li><a href="#">Status Page</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-heading">Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Vexis. All rights reserved.</p>
+                <p>Not affiliated with Discord Inc.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+
+        navToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                navToggle.classList.remove('active');
+            });
+        });
+
+        // Documentation navigation
+        const docLinks = document.querySelectorAll('.docs-nav-link');
+        
+        docLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                docLinks.forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Scroll to section
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Update active nav link based on scroll position
+        const sections = document.querySelectorAll('.docs-section');
+        
+        window.addEventListener('scroll', function() {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            docLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Fade-in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = function() {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        // Check on load and scroll
+        window.addEventListener('load', fadeInOnScroll);
+        window.addEventListener('scroll', fadeInOnScroll);
+    </script>
+</body>
+</html>
